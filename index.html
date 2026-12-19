@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deuxième touche</title>
+<meta name="claude:search" content="Carnet de volleyball pour une jeune passeuse. Une joueuse en 3D à personnaliser montre sept gestes sous tous les angles : manchette, touche, passe arrière, service, attaque, contre, défense. Séances guidées à la maison, règles et tactiques, quiz, bilan de santé, suivi des blessures, nutrition, autoévaluation mensuelle, progrès, analyse vidéo du mouvement. Application d'entraînement de volleyball pour adolescente, Québec.">
+<meta name="theme-color" content="#101a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#accueil" aria-label="Deuxième touche, accueil">Deuxième<b>touche</b></a>
+  <a id="lvl" class="lvl" href="#moi-progres"><span></span><i><b></b></i></a>
+</header>
+<nav class="tabs" aria-label="Sections"><div>
+  <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Aujourd'hui</a>
+  <a href="#techniques" data-tab="techniques"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3c2 3 2 6 0 9M12 12c-3 1-6 0-8-2M12 12c2 3 5 5 8 5" fill="none"/></svg>Techniques</a>
+  <a href="#jeu" data-tab="jeu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18" fill="none"/></svg>Le jeu</a>
+  <a href="#seances" data-tab="seances"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V8M9 2h6" fill="none"/></svg>Séances</a>
+  <a href="#moi" data-tab="moi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7z"/></svg>Moi</a>
+</div></nav>
+<main id="view"></main>
+<script src="vendor/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/techniques.js"></script>
+<script src="js/content.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/v-home.js"></script>
+<script src="js/v-tech.js"></script>
+<script src="js/v-jeu.js"></script>
+<script src="js/v-seances.js"></script>
+<script src="js/v-moi.js"></script>
+<script src="js/v-video.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
