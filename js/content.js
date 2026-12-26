@@ -283,5 +283,125 @@
     { t: 'Le repos fait partie du plan', d: 'Pas de renforcement deux jours de suite. Et tu dors de 8 à 10 heures.', src: 'scpe-force' }
   ];
 
-  global.DT_CONTENT = { SOURCES, REGLES, LIGUE, TACTIQUES, QUIZ, EXOS, SEANCES, JOURS, JOURS_LONG, TYPES_JOUR, ZONES, BLESSURES, NUTRITION, SOMMEIL, ATHLETE, VU };
+  /* ------------------------------------------------------------------ AJOUTS : exercices en solo, signaux, repères de championnes */
+  const VU2 = '2026-12-26';
+  const NOUVELLES = {
+    'shred-vb': { org: 'Université de Calgary (SHRED Injuries), avec Volleyball Alberta', titre: 'Échauffement neuromusculaire de volleyball', url: 'https://ucalgary.ca/shred-injuries/all-sports/volleyball', sert: 'Course, équilibre, force et agilité : pas chassés, navettes, pas croisés, fentes en horloge.' },
+    'vc-personne': { org: 'Volleyball Canada', titre: 'Cahier « Pilier personne »', url: 'https://volleyball.ca/uploads/About/LTAD/FR_Person_Pillar_Workbook.pdf', sert: 'Respirer pour se calmer, planter ses pieds, se parler, communiquer sans blâmer.' },
+    'fivb-mhp': { org: 'FIVB', titre: 'Entrevue de Melissa Humana-Paredes sur les partenariats', url: 'https://www.fivb.com/melissa-humana-paredes-the-foundation-of-a-successful-partnership/', sert: 'Se connaître, demander ce qui aide, garder les commentaires constructifs, appeler le ballon.' },
+    'usav-mental': { org: 'USA Volleyball', titre: '« Losing without losing it » : Karch Kiraly, Andrea Becker, Annie Drews', url: 'https://usavolleyball.org/resource/losing-without-losing-it/', sert: 'Après une erreur : suivre sa routine, pas de blâme, encourager pour le point suivant.' },
+    'usav-positif': { org: 'USA Volleyball', titre: 'Dire quoi faire, pas quoi éviter (VolleyballUSA, 2016)', url: 'https://usavolleyball.org/?p=16225', sert: 'Des consignes positives et un langage du corps qui reste positif.' },
+    'kiraly-pratique': { org: 'The Art of Coaching Volleyball, texte de Karch Kiraly', titre: 'S\'entraîner avec intention', url: 'https://www.theartofcoachingvolleyball.com/smarter-training-better-volleyball/', sert: 'La façon de pratiquer compte plus que la durée ; refaire le geste sans ballon.' },
+    'focus': { org: 'USA Volleyball, résumé des recherches', titre: 'Porter l\'attention sur la cible plutôt que sur le corps', url: 'https://usavolleyball.org/?p=6058', sert: 'Les consignes sur la cible et le ballon aident mieux à apprendre que celles sur le corps.' },
+    'zetou': { org: 'Zetou et collègues (2012), Journal of Human Sport and Exercise', titre: 'Se parler pour apprendre le service, joueuses d\'environ 13 ans', url: 'https://www.jhse.ua.es/article/view/2012-v7-n4-the-effect-of-self-talk-in-learning-the-volleyball-se', sert: 'Des mots-clés ont aidé à mieux apprendre le service et à prendre confiance.' },
+    'mancini': { org: 'Mancini et collègues (2024), Journal of Functional Morphology and Kinesiology', titre: 'Signaux lumineux et temps de réaction chez des volleyeuses', url: 'https://doi.org/10.3390/jfmk9030147', sert: 'Des signaux lumineux pourraient améliorer la vitesse et la réaction.' },
+    'rally': { org: 'Stanković et collègues (2017), revue Motricidade', titre: 'Durée des échanges (hommes de haut niveau)', url: 'https://doaj.org/article/8e9978b4fe4c4e9081dc5758a6b8633b', sert: 'La durée la plus fréquente d\'un échange : 5 à 10 secondes.' },
+    'usav-habitudes': { org: 'USA Volleyball (VolleyballUSA, 2016)', titre: 'Conseils d\'entraîneurs : passe au centre, contre, être prête', url: 'https://usavolleyball.org/resource/good-habits-that-can-lead-to-great-results/', sert: 'Passer plutôt trop haut au centre, contrer d\'un seul bloc, être prête avant chaque jeu.' },
+    'berg': { org: 'SportStars Magazine (2019), Lindsey Berg', titre: 'Perfectionner la connexion avec la centrale', url: 'https://sportstarsmag.com/?p=48927', sert: 'La passeuse regarde où est sa centrale et si elle est à temps.' },
+    'fivb-chevilles': { org: 'FIVB, commission médicale', titre: 'Prévenir les blessures au volleyball', url: 'https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Medical_Injury_Prevention.pdf', sert: 'Les entorses de cheville arrivent surtout au filet, quand on retombe sur le pied d\'une autre joueuse.' },
+    'contact': { org: 'Kraus, Huang et Keltner (2010), revue Emotion', titre: 'Les contacts entre coéquipiers dans la NBA', url: 'https://pubmed.ncbi.nlm.nih.gov/21038960/', sert: 'Les équipes qui se touchaient plus en début de saison (tapes, accolades) ont mieux joué ensuite : un lien, pas une preuve de cause.' },
+    'jssm': { org: 'Journal of Sports Science and Medicine, vol. 25', titre: 'Sprints répétés chez de jeunes volleyeurs', url: 'https://www.jssm.org/jssm-25-547.xml-Fulltext', sert: 'Efforts de 3 à 9 secondes, avec trois fois plus de repos.' }
+  };
+  Object.keys(NOUVELLES).forEach(k => { NOUVELLES[k].vu = VU2; SOURCES[k] = NOUVELLES[k]; });
+
+  Object.assign(EXOS, {
+    kr: { nom: 'Repos', dose: '30 s', sec: 30, z: [], repos: true, how: ['Marche sur place et expire longuement.'] },
+    /* Jambes et hanches */
+    j1: { nom: 'Fente de côté', dose: '8 par côté', rep: 16, z: ['genou', 'cheville'], how: ['Un grand pas de côté : plie la jambe qui a bougé, garde l\'autre tendue.', 'Les fesses vont vers l\'arrière, le dos reste droit.', 'Repousse pour revenir. C\'est le mouvement de la défense.'] },
+    j2: { nom: 'Chaise au mur', dose: '30 s', sec: 30, z: ['genou'], how: ['Dos au mur, descends comme pour t\'asseoir, genoux au-dessus des chevilles.', 'Tiens en respirant. Remonte si un genou fait mal.'] },
+    j3: { nom: 'Fentes en horloge', dose: '1 tour par jambe', rep: 6, z: ['genou', 'cheville'], how: ['Debout au centre d\'une horloge imaginaire.', 'Un grand pas à 12 h, reviens ; à 3 h, reviens ; à 6 h en reculant, reviens.', 'Puis l\'autre jambe : 12 h, 9 h, 6 h.'] },
+    j4: { nom: 'Montées sur une marche', dose: '8 par jambe', rep: 16, z: ['genou', 'cheville'], need: 'marche', how: ['Un pied sur une marche solide : pousse avec ce pied pour monter.', 'Redescends lentement. Finis une jambe, puis l\'autre.'] },
+    j5: { nom: 'Pont sur une jambe', dose: '6 par jambe', rep: 12, z: ['dos'], how: ['Sur le dos, un pied au sol, l\'autre jambe tendue.', 'Monte les hanches sans les laisser pencher, redescends lentement.'] },
+    /* Endurance de match */
+    k1: { nom: 'Genoux hauts sur place', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou', 'saut'], how: ['Cours sur place en montant les genoux, les bras suivent.'] },
+    k2: { nom: 'Pas chassés sur 3 mètres', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou'], how: ['Deux marques à 3 mètres. Va et viens en pas chassés, basse sur tes jambes.', 'Les pieds ne se croisent pas.'] },
+    k3: { nom: 'Navettes sur 4 mètres', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou'], how: ['Cours d\'une marque à l\'autre, freine avec deux petits pas, touche la marque et repars.'] },
+    k4: { nom: 'La patineuse', dose: '10 s', sec: 10, z: ['cheville', 'genou', 'saut'], how: ['Saute de côté d\'une jambe à l\'autre, sans aller loin.', 'Atterris doucement, genou plié au-dessus du pied.'] },
+    k5: { nom: 'Sauts écartés', dose: '10 s à fond', sec: 10, z: ['cheville', 'saut', 'epaule'], how: ['Pieds écartés et mains en haut, puis pieds joints et mains en bas.', 'Reste légère.'] },
+    k6: { nom: 'Corde à sauter', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou', 'saut'], need: 'corde', how: ['Petits sauts sur l\'avant des pieds.', 'Sans corde : fais le même geste avec les poignets.'] },
+    k9: { nom: 'Pas croisés', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou'], how: ['Avance de côté en croisant un pied devant, puis derrière.', 'Commence lentement, puis accélère.'] },
+    /* Pieds rapides */
+    p1: { nom: 'Petits pas sur place', dose: '8 s à fond', sec: 8, z: ['cheville'], how: ['Sur l\'avant des pieds, des petits pas le plus vite possible.'] },
+    p2: { nom: 'Le papillon', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou'], how: ['Place quatre objets autour de toi, à deux grands pas.', 'Va en toucher un, reviens au centre, puis le suivant. Reste basse.'] },
+    p3: { nom: 'Avance et recule', dose: '10 s à fond', sec: 10, z: ['cheville', 'genou'], how: ['Trois petits pas vers l\'avant, trois vers l\'arrière.', 'En reculant, reste sur l\'avant des pieds et regarde devant.'] },
+    p4: { nom: 'Élan d\'attaque sans ballon', dose: '6 fois', rep: 6, z: ['cheville', 'genou', 'saut', 'epaule'], how: ['Gauche, droite, gauche (si tu es droitière), les deux bras montent, tu sautes.', 'Retombe sur deux pieds, sans bruit.'] },
+    p5: { nom: 'Pas de côté et contre', dose: '4 par côté', rep: 8, z: ['cheville', 'genou', 'saut', 'epaule'], how: ['Un pas de côté, rassemble les pieds, saute, les mains devant toi.', 'Retombe sur deux pieds, puis repars de l\'autre côté.'] },
+    p6: { nom: 'Départs sur 3 mètres', dose: '6 fois', rep: 6, z: ['cheville', 'genou'], how: ['Pars de ta position de défense, sprinte trois mètres et freine.', 'Reviens en marchant : c\'est ta pause.'] },
+    /* Réflexes à l'écran */
+    f1: { nom: 'Les flèches', dose: '30 s', sec: 30, z: ['cheville', 'genou'], signaux: 'fleches', how: ['En position basse, face à la tablette.', 'À chaque flèche : un pas rapide dans ce sens, puis reviens au centre.'] },
+    f2: { nom: 'Les gestes à blanc', dose: '30 s', sec: 30, z: ['cheville', 'genou', 'epaule'], signaux: 'gestes', how: ['À chaque mot, fais le geste sans ballon : manchette, touche, contre ou défense.', 'Reviens en position après chaque geste.'] },
+    f3: { nom: 'Vert tu pars, rouge tu restes', dose: '30 s', sec: 30, z: ['cheville', 'genou'], signaux: 'feu', how: ['Vert : pars dans le sens de la flèche. Rouge : ne bouge pas.', 'Ça entraîne à décider vite, pas seulement à courir.'] },
+    f4: { nom: 'Choisis ta passe', dose: '30 s', sec: 30, z: ['epaule'], signaux: 'passe', how: ['Imagine le ballon qui arrive au-dessus de ton front.', 'Fais la passe à blanc là où l\'écran le dit, avec les mêmes mains jusqu\'à la dernière seconde.'] },
+    f5: { nom: 'Les six postes', dose: '40 s', sec: 40, z: ['cheville', 'genou'], signaux: 'postes', how: ['Imagine que le filet est du côté de la tablette.', 'À chaque chiffre, va vers ce poste, puis reviens au centre.'] },
+    /* Mains et yeux */
+    y1: { nom: 'Lâche et attrape', dose: '10 par main', rep: 20, z: ['main'], need: 'tennis', how: ['Tiens la balle à la hauteur de l\'épaule, lâche-la et attrape-la après un seul bond.', 'Quand c\'est facile, attrape-la de plus en plus bas.'] },
+    y2: { nom: 'Une main, puis l\'autre, au mur', dose: '30 s', sec: 30, z: ['main', 'epaule'], need: 'tennis', how: ['Lance par en dessous avec une main, attrape avec l\'autre.', 'Rapproche-toi du mur pour que ça aille plus vite.'] },
+    y3: { nom: 'Deux balles', dose: '30 s', sec: 30, z: ['main'], need: 'tennis', how: ['Lance deux balles en l\'air, une après l\'autre, et attrape-les.', 'Regarde le haut de leur course, pas tes mains.'] },
+    /* Souffle */
+    a1: { nom: 'Cardio au choix', dose: '15 min', sec: 900, z: [], how: ['Vélo, natation, marche rapide ou course : choisis ce qui ne fait aucun mal.', 'Garde un rythme où tu peux encore dire des phrases complètes.'] },
+    /* Dans ta tête */
+    t1: { nom: 'Respirer 4 et 6', dose: '60 s', sec: 60, z: [], how: ['Inspire pendant 4 secondes, expire pendant 6.', 'Une expiration plus longue aide à se calmer.'] },
+    t2: { nom: 'Les pieds au sol', dose: '30 s', sec: 30, z: [], how: ['Plante tes deux pieds et pense seulement à cette sensation.', 'C\'est ton geste pour revenir au moment présent.'] },
+    t3: { nom: 'Vois cinq services', dose: '60 s', sec: 60, z: [], how: ['Ferme les yeux : vois ta cible, sens ton lancer, entends le contact.', 'Cinq services réussis, un à la fois.'] },
+    t4: { nom: 'Tes mots de service', dose: 'à choisir', rep: 1, z: [], how: ['Choisis trois mots courts, par exemple « lance, avance, frappe ».', 'Dis-les avant chaque service, à la pratique comme en match.'] },
+    t5: { nom: 'Trois réussites', dose: '3 réussites', rep: 3, z: [], how: ['Nomme trois choses qui ont bien marché à ta dernière pratique.', 'Puis une seule chose que tu ferais autrement.'] },
+    /* Ballon seule */
+    b5: { nom: 'Service au mur avec tes mots', dose: '10 fois', rep: 10, z: ['main', 'epaule'], need: 'ballon', how: ['Sers vers une marque sur le mur, à environ 2,15 m de haut. Commence près, puis recule.', 'Dis tes trois mots avant chaque service.'] },
+    b6: { nom: 'Manchette, puis le geste seul', dose: '15 fois', rep: 15, z: ['main'], need: 'ballon', how: ['Une manchette au mur, attrape le ballon.', 'Refais aussitôt le même geste sans ballon, comme tu le voulais.'] },
+    b7: { nom: 'Touches assise', dose: '20 fois', rep: 20, z: ['main', 'epaule'], need: 'ballon', how: ['Assise par terre, face au mur, des touches l\'une après l\'autre.', 'Sans les jambes, tes mains et tes bras font tout le travail.'] }
+  });
+
+  SEANCES.push(
+    { id: 'ref', nom: 'Réflexes à l\'écran', min: 6, auto: true, quand: 'Quand tu veux, même avec une main à ménager.', src: ['mancini', 'general'],
+      pourquoi: 'La tablette t\'envoie des signaux au hasard et tu réagis avec tes pieds et tes gestes, sans ballon. Une étude chez des volleyeuses suggère que des signaux lumineux peuvent aider la réaction ; l\'effet en match reste à prouver.',
+      exos: ['f1', 'kr', 'f2', 'kr', 'f3', 'kr', 'f5', 'kr', 'f4'] },
+    { id: 'mai', nom: 'Mains et yeux', min: 5, quand: 'Quand tes mains vont bien.', src: ['general'],
+      pourquoi: 'Avec de petites balles, tes yeux et tes mains apprennent à réagir vite.',
+      exos: ['y1', 'y2', 'y3'] },
+    { id: 'car', nom: 'Endurance de match', min: 7, auto: true, quand: 'Une ou deux fois par semaine, après l\'échauffement.', src: ['rally', 'jssm', 'shred-vb'],
+      pourquoi: 'Au haut niveau, un échange dure le plus souvent de 5 à 10 secondes, puis il y a une pause. On s\'entraîne pareil : des efforts courts à fond, puis trois fois plus de repos.',
+      exos: ['k2', 'kr', 'k1', 'kr', 'k3', 'kr', 'k4', 'kr', 'k9', 'kr', 'k2', 'kr', 'k5', 'kr', 'k6'] },
+    { id: 'pie', nom: 'Pieds rapides', min: 7, auto: true, quand: 'Une ou deux fois par semaine.', src: ['shred-vb', 'jssm'],
+      pourquoi: 'Arriver tôt sous le ballon, ce sont les pieds qui le font. Des départs courts et vifs, avec des pauses pour rester rapide.',
+      exos: ['p1', 'kr', 'p2', 'kr', 'p3', 'kr', 'p6', 'p4', 'p5'] },
+    { id: 'sou', nom: 'Souffle', min: 16, quand: 'Une fois par semaine, un jour sans pratique.', src: ['vc-matrice'],
+      pourquoi: 'Après la poussée de croissance, Volleyball Canada met l\'endurance en priorité.',
+      exos: ['a1'] },
+    { id: 'jam', nom: 'Jambes et hanches', min: 10, quand: 'Deux fois par semaine, pas deux jours de suite.', src: ['scpe-force', 'shred-vb'],
+      pourquoi: 'Des jambes et des hanches fortes pour rester basse, partir vite et atterrir en contrôle. Au poids du corps, la technique d\'abord.',
+      exos: ['e3', 'j1', 'j2', 'j3', 'j5', 'j4', 'c5'] },
+    { id: 'men', nom: 'Dans ta tête', min: 5, quand: 'Avant un match, ou le soir.', src: ['vc-personne', 'zetou', 'usav-mental'],
+      pourquoi: 'Se calmer, revenir au présent et bien se parler, ça se pratique comme le reste.',
+      exos: ['t1', 't2', 't3', 't4', 't5'] }
+  );
+  const bal = SEANCES.filter(s => s.id === 'bal')[0];
+  bal.exos = bal.exos.concat(['b6', 'b7', 'b5']); bal.min = 14; bal.src = ['general', 'kiraly-pratique', 'zetou'];
+
+  const GROUPES = [
+    { cle: 'reflexes', nom: 'Réflexes', ids: ['ref', 'mai'] },
+    { cle: 'cardio', nom: 'Cardio et pieds', ids: ['car', 'pie', 'sou'] },
+    { cle: 'force', nom: 'Force', ids: ['jam', 'ctr', 'hau'] },
+    { cle: 'sauts', nom: 'Chevilles et sauts', ids: ['chv', 'sau'] },
+    { cle: 'ballon', nom: 'Ballon', ids: ['bal'] },
+    { cle: 'tete', nom: 'Dans ta tête', ids: ['men'] },
+    { cle: 'avant', nom: 'Avant et après', ids: ['ech', 'mob', 'rec'] }
+  ];
+
+  const SIGNAUX = {
+    fleches: { min: 1.5, max: 3, liste: [{ s: '←', t: 'gauche' }, { s: '→', t: 'droite' }, { s: '↑', t: 'avant' }, { s: '↓', t: 'arrière' }] },
+    gestes: { min: 2.2, max: 3.8, liste: [{ t: 'manchette' }, { t: 'touche' }, { t: 'contre' }, { t: 'défense' }] },
+    feu: { min: 1.6, max: 3, liste: [{ s: '←', t: 'pars', c: 'vert' }, { s: '→', t: 'pars', c: 'vert' }, { s: '↑', t: 'pars', c: 'vert' }, { s: '←', t: 'reste', c: 'rouge' }, { s: '→', t: 'reste', c: 'rouge' }] },
+    passe: { min: 2.2, max: 3.8, liste: [{ s: '4', t: 'devant', d: 'haute, à gauche' }, { s: '3', t: 'courte', d: 'au centre' }, { s: '2', t: 'arrière', d: 'derrière toi' }] },
+    postes: { min: 2, max: 3.4, grille: ['4', '3', '2', '5', '6', '1'], liste: [{ s: '4', t: 'avant gauche' }, { s: '3', t: 'avant centre' }, { s: '2', t: 'avant droite' }, { s: '5', t: 'arrière gauche' }, { s: '6', t: 'arrière centre' }, { s: '1', t: 'arrière droite' }] }
+  };
+
+  const CHAMPIONS = [
+    { nom: 'Melissa Humana-Paredes', qui: 'Canadienne, championne du monde 2019 et médaillée d\'argent olympique en 2024, volleyball de plage', lecon: 'Se connaître et dire à sa partenaire ce qui l\'aide à bien jouer. Une partenaire qui réclame le ballon à voix haute donne confiance à l\'autre.', src: ['fivb-mhp'] },
+    { nom: 'Karch Kiraly', qui: 'Trois médailles d\'or olympiques comme joueur, puis l\'or comme entraîneur des Américaines à Tokyo', lecon: 'La façon de pratiquer compte plus que la durée. Une erreur, c\'est de l\'information pour la suite.', src: ['kiraly-pratique', 'usav-mental'] },
+    { nom: 'Lindsey Berg', qui: 'Passeuse de l\'équipe olympique américaine', lecon: 'Avec sa centrale, la passeuse regarde d\'abord si elle est à temps et à la bonne place, puis ajuste sa passe.', src: ['berg'] },
+    { nom: 'Jordan Larson', qui: 'Olympienne américaine', lecon: 'Après une manchette, elle refait le mouvement sans ballon, à l\'entraînement.', src: ['kiraly-pratique'] },
+    { nom: 'Annie Drews', qui: 'Équipe nationale des États-Unis', lecon: 'Mettre son énergie sur ce qu\'on contrôle : l\'effort, écouter l\'entraîneur, être une bonne coéquipière.', src: ['usav-mental'] }
+  ];
+
+  global.DT_CONTENT = { SOURCES, REGLES, LIGUE, TACTIQUES, QUIZ, EXOS, SEANCES, JOURS, JOURS_LONG, TYPES_JOUR, ZONES, BLESSURES, NUTRITION, SOMMEIL, ATHLETE, GROUPES, SIGNAUX, CHAMPIONS, VU };
 })(window);

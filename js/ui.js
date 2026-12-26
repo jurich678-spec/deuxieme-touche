@@ -5,6 +5,8 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
+  /* Espace insécable avant : ; ! ? » et après « : une ligne ne commence jamais par un signe. */
+  const liant = t => t.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   function h(tag, attrs) {
     const e = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(k => {
@@ -12,7 +14,7 @@
       if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
       else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
     });
-    const add = c => { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) c.forEach(add); else e.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c))); };
+    const add = c => { if (c === null || c === undefined || c === false) return; if (Array.isArray(c)) c.forEach(add); else e.appendChild(typeof c === 'object' ? c : document.createTextNode(tag === 'textarea' ? String(c) : liant(String(c)))); };
     for (let i = 2; i < arguments.length; i++) add(arguments[i]);
     return e;
   }

@@ -1,5 +1,5 @@
 /* Deuxième touche : cache hors ligne (version installée seulement). */
-const V = 'dt-2026-12-26-b';
+const V = 'dt-2026-12-26-c';
 const CORE = ['./', 'index.html', 'css/app.css', 'css/fonts.css', 'vendor/three.min.js', 'js/config.js', 'js/engine.js', 'js/techniques.js', 'js/content.js', 'js/store.js', 'js/ui.js', 'js/v-home.js', 'js/v-tech.js', 'js/v-jeu.js', 'js/v-seances.js', 'js/v-moi.js', 'js/v-video.js', 'js/v-strategie.js', 'js/app.js',
   'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-500-normal.woff2', 'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-700-normal.woff2', 'fonts/caveat-latin-700-normal.woff2', 'icons/icon-192.png', 'manifest.webmanifest'];
 /* 'reload' : prendre les fichiers sur le serveur, pas une copie encore fraîche dans le navigateur. */

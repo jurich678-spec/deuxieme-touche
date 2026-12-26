@@ -109,7 +109,8 @@
     if (zones.tete) return false;
     return !(e.z || []).some(k => zones[k]);
   }
-  const FORCE = { ctr: 1, hau: 1, sau: 1 };
+  const FORCE = { ctr: 1, hau: 1, sau: 1, jam: 1 };
+  const VIF = { car: 1, pie: 1, sau: 1 };
   function dernier(id) { const s = db.seances.filter(x => x.id === id).map(x => x.d).sort(); return s.length ? s[s.length - 1] : ''; }
   /* Séances proposées pour un jour donné, avec la raison. */
   function plan(d) {
@@ -117,19 +118,20 @@
     if (zones.tete) { out.note = 'Coup à la tête en suivi : pas de séance tant qu\'un médecin n\'a pas donné son accord. Suis les étapes dans Blessures.'; return out; }
     const ci = db.checkins.filter(c => c.d === d)[0];
     if (ci && ci.energie <= 2 && type !== 'tournoi') { out.items = [['mob', 'Énergie basse aujourd\'hui : on reste léger.']]; out.note = 'Ton bilan dit que tu es fatiguée. Souplesse seulement, et une bonne nuit.'; return out; }
-    const hier = db.seances.filter(s => s.d === addDays(d, -1)).some(s => FORCE[s.id]);
+    const veille = db.seances.filter(s => s.d === addDays(d, -1)), hier = veille.some(s => FORCE[s.id] || s.f), hierVif = veille.some(s => VIF[s.id]);
     const demainTournoi = typeJour(addDays(d, 1)) === 'tournoi';
-    if (type === 'tournoi') { out.items = [['ech', 'Avant ton premier match.']]; out.note = 'Jour de tournoi : ouvre aussi ton plan de repas dans Nutrition.'; }
+    if (type === 'tournoi') { out.items = [['ech', 'Avant ton premier match.'], ['men', 'Entre deux matchs : respire et revois tes mots.']]; out.note = 'Jour de tournoi : ouvre aussi ton plan de repas dans Nutrition.'; }
     else if (type === 'recup') { out.items = [['rec', 'Lendemain de tournoi : on récupère.']]; }
     else if (type === 'pratique') { out.items = [['ech', 'Avant ta pratique.'], ['mob', 'Après ta pratique, ou ce soir.']]; }
     else if (type === 'sport') { out.items = [['mob', 'Après ton autre sport.']]; out.note = 'Ton autre sport compte comme entraînement : pas de renforcement en plus aujourd\'hui.'; }
     else if (type === 'repos') { out.items = [['mob', 'Si tu en as envie. Sinon, vrai repos.']]; }
     else {
-      let pool = ['chv', 'ctr', 'bal', 'sau', 'hau'];
+      let pool = ['chv', 'pie', 'ctr', 'bal', 'ref', 'jam', 'car', 'sau', 'hau'];
       if (hier) pool = pool.filter(x => !FORCE[x]);
-      if (demainTournoi) pool = pool.filter(x => x !== 'sau' && x !== 'hau');
+      if (hierVif) pool = pool.filter(x => !VIF[x]);
+      if (demainTournoi) pool = pool.filter(x => ['sau', 'hau', 'jam', 'car', 'pie'].indexOf(x) < 0);
       pool.sort((a, b) => dernier(a) < dernier(b) ? -1 : dernier(a) > dernier(b) ? 1 : 0);
-      const pick = pool.filter(id => C.SEANCES.filter(s => s.id === id)[0].exos.filter(e => exoPermis(e, zones)).length >= 3)[0];
+      const pick = pool.filter(id => C.SEANCES.filter(s => s.id === id)[0].exos.filter(e => !C.EXOS[e].repos && exoPermis(e, zones)).length >= 3)[0];
       if (pick) out.items = [['ech', 'Pour commencer.'], [pick, hier ? 'Hier tu as fait du renforcement : aujourd\'hui, autre chose.' : demainTournoi ? 'Tournoi demain : on reste léger.' : 'C\'est celle que tu as faite il y a le plus longtemps.']];
       else out.items = [['mob', 'Avec ce que tu ménages en ce moment, on reste sur la souplesse.']];
     }
@@ -147,6 +149,6 @@
     load, save, exportText, importText, reset,
     today, addDays, dow, fmt, moisDe, parse, iso,
     PAS, NIVEAUX, DEBLOC, NOMS, niveau, nomNiveau, debloque, prochain, gagne, serie,
-    typeJour, prochainTournoi, semaine, blessuresActives, zonesMenagees, exoPermis, plan, dernier, noteTech
+    typeJour, prochainTournoi, semaine, blessuresActives, zonesMenagees, exoPermis, plan, dernier, noteTech, FORCE
   };
 })(window);

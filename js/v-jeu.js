@@ -33,7 +33,7 @@
     h('div', null, h('p', { class: 'hand' }, 'comprendre pour mieux jouer'), h('h1', null, 'Le jeu')),
     h('div', { class: 'grid g2w' },
       h('a', { class: 'tile', href: '#jeu-choix' }, h('span', { class: 'tag y' }, 'Jouer'), h('h3', { style: 'margin-top:8px' }, 'Le bon choix'), h('p', null, 'Quoi faire, à quel moment, et où envoyer le ballon.')),
-      h('a', { class: 'tile', href: '#jeu-deux' }, h('h3', null, 'Pratique à deux'), h('p', null, 'Elle passe, tu smashes. Et l\'inverse.')),
+      h('a', { class: 'tile', href: '#jeu-deux' }, h('h3', null, 'Pratique à deux'), h('p', null, 'Vos automatismes : passeuse et centrale, contre, service, après un raté.')),
       h('a', { class: 'tile', href: '#jeu-regles' }, h('span', { class: 'n' }, C.REGLES.length), h('h3', null, 'Règles'), h('p', null, 'Points, touches, filet, service, joueuses arrière.')),
       h('a', { class: 'tile', href: '#jeu-ligue' }, h('h3', null, 'Ta ligue'), h('p', null, 'Ce qui change en benjamin au RSEQ.')),
       h('a', { class: 'tile', href: '#jeu-rotation' }, h('h3', null, 'Rotation'), h('p', null, 'Fais tourner l\'équipe et vois ce que tu as le droit de faire à chaque poste.')),

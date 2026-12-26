@@ -187,42 +187,124 @@
       but: 'Décider au dernier moment, comme en match.', sc: { titre: 'Smash ou balle placée', nous: [[1.6, 12, 'toi'], [5.6, 10, 'amie']], eux: [[2, 8.2, '?'], [6.5, 2.5]], balle: [[5.6, 10], [1.6, 9.9]] },
       pas: a => [a + ' te passe le ballon, puis elle lève les bras… ou pas.', 'Bras levés : c\'est le contre, tu places le ballon derrière.', 'Bras baissés : tu frappes loin au fond.', 'Puis inversez les rôles.'] }
   ];
+  /* Nos automatismes : des habitudes communes, qui reviennent en match sans y penser.
+     « equipe » dit à quoi elles servent quand les deux ne sont pas sur le terrain en même temps. */
+  const AUTOMATISMES = [
+    { id: 'a-appel', titre: '« J\'ai ! » avant le ballon', besoin: ['main', 'poignet', 'epaule'], unite: 'ballons appelés à voix haute, sur 10',
+      but: 'Une seule le réclame, tôt et fort. L\'autre se place pour la suite.', equipe: 'Ça sert avec toutes tes coéquipières.', src: ['fivb-mhp', 'general'],
+      sc: { titre: 'Qui prend le ballon', nous: [[3, 13.5, 'toi'], [6, 13.5, 'amie']], eux: [[4.5, 4]], balle: [[4.5, 4], [4.6, 13]] },
+      pas: a => ['Une troisième personne lance entre vous deux, de plus en plus vite. Sans troisième personne : côte à côte, renvoyez le ballon sur un mur.', 'Celle qui le prend crie « j\'ai ! » avant de le toucher.', 'Si la passeuse prend le premier ballon, c\'est l\'autre qui fait la passe.', 'Sans appel clair, le ballon ne compte pas.'] },
+    { id: 'a-centre', titre: 'La balle au centre', besoin: ['main', 'poignet', 'epaule'], unite: 'balles jouables en haut pour la centrale, sur 10',
+      but: 'Votre connexion : la centrale appelle, la passeuse monte une balle haute.', equipe: 'Pour les manches où vous êtes ensemble.', src: ['usav-habitudes', 'berg', 'general'],
+      sc: { titre: 'La balle au centre', nous: [[5.8, 9.9, 'toi'], [4.3, 12.4, 'amie']], eux: [], balle: [[5.8, 9.9], [4.5, 10]] },
+      pas: a => [a + ' part de la ligne des 3 mètres et crie « centre ! ».', 'Avant de passer, regarde où elle est et si elle est à temps.', 'Monte une balle haute, à environ un pas de la corde.', 'D\'abord elle l\'attrape le plus haut possible, bras tendu ; ensuite elle la pousse, puis elle la frappe.', 'Dans le doute, plus haut : une balle haute se joue encore, une balle trop basse finit dans le filet.'] },
+    { id: 'a-contre', titre: 'Le contre à deux', besoin: ['cheville', 'genou', 'epaule', 'dos'], unite: 'contres fermés sans vous toucher, sur 10',
+      but: 'La passeuse à droite, la centrale vient fermer à côté d\'elle.', equipe: 'Quand vous êtes au filet ensemble. Retomber chacune à sa place vaut avec n\'importe qui.', src: ['usav-habitudes', 'fivb-chevilles', 'general'],
+      sc: { titre: 'Le contre à deux', nous: [[7.4, 9.7, 'toi'], [4.6, 9.7, 'amie']], eux: [[7, 7.9]], balle: [[7, 6], [7.1, 8.9]] },
+      pas: a => ['Tu te places devant l\'attaquante imaginaire. ' + a + ' part du centre.', 'D\'abord sans sauter : elle vient en pas chassés ou croisés et s\'arrête à côté de toi, sans te toucher.', 'Quand c\'est précis, un petit saut ensemble, les mains devant vous, sans pencher vers l\'autre.', 'Chacune retombe sur ses deux pieds, à sa place : les entorses au filet arrivent surtout quand on retombe sur le pied d\'une autre.'] },
+    { id: 'a-service', titre: 'Son service, ta réception', besoin: ['main', 'poignet', 'epaule'], unite: 'bons échanges : service dans la cible et réception haute, sur 10',
+      but: 'L\'une travaille un service bas et précis, l\'autre sa manchette. Puis on inverse.', equipe: 'Chacune progresse, même pour des manches différentes.', src: ['zetou', 'vc-service', 'vc-manchette', 'general'],
+      sc: { titre: 'Service et réception', nous: [[2.2, 1.3, 'amie'], [5.8, 14, 'toi']], eux: [], balle: [[2.2, 1.3], [5.8, 14]] },
+      pas: a => [a + ' choisit sa cible, dit ses trois mots, puis sert.', 'La serveuse vise d\'abord dedans, ensuite plus bas. Plus vite seulement quand celle qui reçoit est à l\'aise.', 'En manchette : mains jointes, les deux pouces côte à côte pointés vers le sol.', 'Après 10 services, changez de rôle.'] },
+    { id: 'a-reaction', titre: 'Prêtes, puis miroir', besoin: ['cheville', 'genou'], unite: 'gestes copiés sans retard, sur 10',
+      but: 'La même position prête avant chaque point, et des pieds qui partent vite.', equipe: 'La position prête se prend à chaque point, avec n\'importe qui.', src: ['usav-habitudes', 'mancini', 'general'],
+      sc: { titre: 'Miroir', nous: [[4.5, 13.6, 'toi'], [4.5, 11.4, 'amie']], eux: [], balle: [[4.5, 11.4], [4.5, 13.6]] },
+      pas: a => ['Face à face, à deux mètres. Position prête : genoux pliés, sur l\'avant des pieds, yeux sur l\'autre.', a + ' mène : un pas ou un geste (manchette, touche, contre), et tu copies tout de suite.', 'Après 30 secondes, inversez.', 'Ou bien : côte à côte devant la tablette, faites « Réflexes à l\'écran » en essayant de partir en même temps.'] },
+    { id: 'a-apres', titre: 'Après un raté : « prochain ! »', besoin: [], unite: 'ratés suivis du geste, sur 10',
+      but: 'Le même petit geste à chaque erreur, la tienne ou la sienne.', equipe: 'Propose-le à toute l\'équipe.', src: ['usav-mental', 'vc-personne', 'contact'],
+      sc: null,
+      pas: () => ['Tapez-vous dans la main, surtout après un raté.', 'Une longue expiration.', 'Dites « prochain ! » et reprenez la position prête.', 'Pas de reproche : on parle seulement du prochain ballon.', 'Choisissez ensemble votre geste et votre mot, et gardez-les.'] }
+  ];
+
   const ZONE_MOT = { main: 'à la main ou à un doigt', poignet: 'au poignet', epaule: 'à l\'épaule', cheville: 'à la cheville', genou: 'au genou', dos: 'au dos', tete: 'à la tête' };
   const gene = (ex, z) => z.tete ? 'tete' : ex.besoin.filter(k => z[k])[0];
+  const BONNES = 3; /* journées à 8 sur 10 ou plus pour dire qu'un réflexe est acquis */
+  let onglet = 'auto';
 
   A.route('jeu-deux', function () {
     const champ = h('input', { type: 'text', maxlength: 24, value: amie(), placeholder: 'Son prénom', autocomplete: 'off' });
     champ.addEventListener('change', () => { S.db.amie = champ.value.trim(); S.save(); A.go(); });
     const z = S.zonesMenagees(), a = nomAmie();
     const log = S.db.deux || (S.db.deux = []);
-    const cartes = EXERCICES.map((ex, i) => {
-      const bloque = gene(ex, z), dern = log.filter(x => x.id === ex.id).slice(-1)[0];
-      const svg = terrain(ex.sc); let timer = 0;
-      const rejouer = () => svg.fly(ex.sc.balle[0], ex.sc.balle[1], 1500);
+    const corps = h('div', { class: 'stack-l' });
+    let vivants = [];
+    const arreter = () => { vivants.forEach(v => { v.svg.stop(); global.clearTimeout(v.timer); }); vivants = []; };
+    A.onLeave(arreter);
+
+    const carte = (ex, i) => {
+      const bloque = gene(ex, z), dern = log.filter(x => x.id === ex.id).slice(-1)[0], auto = ex.id.indexOf('a-') === 0;
+      const acquis = () => new Set(log.filter(x => x.id === ex.id && x.n >= 8).map(x => x.d)).size;
+      const etatTxt = () => acquis() >= BONNES ? 'Réflexe acquis' : acquis() + '/' + BONNES + ' journées';
+      const jauge = auto ? h('span', { class: 'tag' + (acquis() >= BONNES ? ' g' : '') }, etatTxt()) : null;
+      let svg = null, rejouer = null;
+      if (ex.sc) {
+        svg = terrain(ex.sc); rejouer = () => svg.fly(ex.sc.balle[0], ex.sc.balle[1], 1500);
+        vivants.push({ svg, timer: global.setTimeout(rejouer, 500 + i * 120) });
+      }
       let score = dern ? dern.n : 7;
       const val = h('b', { class: 'big' }, String(score));
       const bouge = d => { score = Math.max(0, Math.min(10, score + d)); val.textContent = String(score); A.Sound.tick(); };
       const info = h('p', { class: 'src' }, dern ? 'Dernière fois : ' + dern.n + ' sur 10, le ' + S.fmt(dern.d, true) : 'Pas encore noté.');
-      A.onLeave(() => { svg.stop(); global.clearTimeout(timer); });
-      timer = global.setTimeout(rejouer, 500 + i * 120);
+      const noter = () => {
+        log.push({ d: S.today(), id: ex.id, n: score }); if (log.length > 400) log.shift(); S.save(); info.textContent = 'Noté : ' + score + ' sur 10.';
+        if (jauge) { jauge.textContent = etatTxt(); jauge.className = 'tag' + (acquis() >= BONNES ? ' g' : ''); }
+        A.gain(10, 'deux-' + ex.id, ex.titre);
+      };
+      const pas = h('ul', null, ex.pas(a).map((t, k) => h('li', null, k === 0 ? Nom(t) : t)));
       return h('div', { class: 'card stack' },
-        h('div', { class: 'between' }, h('h3', null, (i + 1) + '. ' + ex.titre), bloque ? h('span', { class: 'tag r' }, 'À éviter') : null),
+        h('div', { class: 'between' }, h('h3', null, (i + 1) + '. ' + ex.titre), bloque ? h('span', { class: 'tag r' }, 'À éviter') : jauge),
         h('p', { class: 'muted' }, ex.but),
+        ex.equipe ? h('p', { class: 'src' }, ex.equipe) : null,
         bloque ? h('p', { class: 'note warn' }, 'Tu as noté une gêne ' + ZONE_MOT[bloque] + '. Laisse cet exercice de côté tant que ça fait mal, et parles-en à un adulte.') : null,
-        h('details', { class: 'd' }, h('summary', null, 'Comment le faire'), h('div', { class: 'stack' }, svg, h('button', { class: 'btn ghost sm', type: 'button', onclick: rejouer }, 'Revoir le ballon'), h('ul', null, ex.pas(a).map((t, k) => h('li', null, k === 0 ? Nom(t) : t))))),
+        h('details', { class: 'd' }, h('summary', null, 'Comment le faire'), h('div', { class: 'stack' }, svg, svg ? h('button', { class: 'btn ghost sm', type: 'button', onclick: rejouer }, 'Revoir le ballon') : null, pas, ex.src ? A.srcLine(ex.src) : null)),
         bloque ? null : h('div', { class: 'stack' }, h('p', { class: 'eyebrow' }, ex.unite),
           h('div', { class: 'row' }, h('button', { class: 'btn ghost sm', type: 'button', 'aria-label': 'Un de moins', onclick: () => bouge(-1) }, '−'), val, h('button', { class: 'btn ghost sm', type: 'button', 'aria-label': 'Un de plus', onclick: () => bouge(1) }, '+'),
-            h('button', { class: 'btn sm', type: 'button', onclick: () => { log.push({ d: S.today(), id: ex.id, n: score }); if (log.length > 400) log.shift(); S.save(); info.textContent = 'Noté : ' + score + ' sur 10.'; A.gain(10, 'deux-' + ex.id, ex.titre); } }, 'Noter')), info));
-    });
+            h('button', { class: 'btn sm', type: 'button', onclick: noter }, 'Noter')), info));
+    };
+
+    /* Ce que chacune veut travailler : écrit par elles, gardé sur cet appareil seulement. */
+    const forces = () => {
+      const duo = S.db.duo || (S.db.duo = { moi: {}, amie: {} });
+      const colonne = (qui, titre, libelles) => h('div', { class: 'card stack' }, h('h3', null, titre), libelles.map(l => {
+        const t = h('textarea', { maxlength: 140, rows: 2, placeholder: l[2] }, (duo[qui] || {})[l[0]] || '');
+        t.addEventListener('change', () => { (duo[qui] || (duo[qui] = {}))[l[0]] = t.value.trim(); S.save(); });
+        return h('label', { class: 'f' }, l[1], t);
+      }));
+      return h('div', { class: 'stack' },
+        h('p', { class: 'muted' }, 'Chacune écrit sa colonne. Se connaître et dire à l\'autre ce qui aide, c\'est la base d\'un bon duo. Relisez-les avant de pratiquer.'),
+        h('div', { class: 'grid g2w' },
+          colonne('moi', 'Moi', [['force', 'Ma force', 'Ex. : mes passes'], ['travail', 'Ce que je travaille', 'Ex. : ma réception'], ['aide', 'Quand je rate, aide-moi en…', 'Ex. : me dire « prochain »']]),
+          colonne('amie', Nom(a), [['force', 'Sa force', 'Elle l\'écrit elle-même'], ['travail', 'Ce qu\'elle travaille', 'Elle l\'écrit elle-même'], ['aide', 'Quand elle rate, elle aime que tu…', 'Elle l\'écrit elle-même']])),
+        h('p', { class: 'src' }, 'Ces réponses restent sur cet appareil.'),
+        A.srcLine(['fivb-mhp']));
+    };
+
+    const montage = () => h('div', { class: 'card stack' }, h('h3', null, 'Le montage'), A.ul(['Un gymnase, ou un endroit assez haut et dégagé.', 'Une corde ou un élastique entre deux supports solides, à 2,15 m (filet benjamin).', 'Une marque au sol à 3 mètres de la corde : le départ de ton élan.', 'Un cerceau ou un chandail par terre comme cible.']),
+      h('p', { class: 'note warn' }, 'Avant : échauffement, surtout chevilles, épaules et doigts. Peu de sauts, bien faits : on arrête quand la technique se dégrade ou si quelque chose fait mal.'),
+      h('a', { class: 'btn y', href: '#seance-ech' }, 'Faire l\'échauffement'));
+
+    const dessiner = () => {
+      arreter(); corps.innerHTML = '';
+      const ajoute = x => corps.appendChild(x);
+      if (onglet === 'forces') { ajoute(forces()); return; }
+      if (onglet === 'auto') {
+        ajoute(h('p', { class: 'muted' }, 'Six habitudes à deux. Choisissez-en deux ou trois par pratique, toujours faites pareil. Quand vous avez 8 sur 10 ou plus à trois journées différentes, c\'est acquis.'));
+        ajoute(h('div', { class: 'grid g2w' }, AUTOMATISMES.map(carte)));
+      } else {
+        ajoute(h('p', { class: 'muted' }, 'De la réception jusqu\'à l\'attaque surprise. Faites-les dans l\'ordre, environ 30 minutes.'));
+        ajoute(h('div', { class: 'grid g2w' }, EXERCICES.map(carte)));
+        ajoute(h('p', { class: 'note' }, 'Être passeuse ne t\'empêche pas d\'attaquer quand tu es à l\'avant. Dis à ton entraîneur que tu travailles ton attaque : c\'est lui qui choisit les combinaisons en match.'));
+        ajoute(A.srcLine(['vc-attaque', 'vc-manchette', 'vc-finesse']));
+      }
+      ajoute(montage());
+    };
+    dessiner();
+
     return h('div', { class: 'stack-l' },
-      h('div', { class: 'stack' }, sousNav('jeu-deux'), h('div', null, h('p', { class: 'hand' }, 'vous progressez ensemble'), h('h1', null, 'Pratique à deux'), h('p', { class: 'lede' }, 'De la réception jusqu\'à l\'attaque surprise. Faites-les dans l\'ordre, environ 30 minutes.'))),
+      h('div', { class: 'stack' }, sousNav('jeu-deux'), h('div', null, h('p', { class: 'hand' }, 'l\'une aide l\'autre'), h('h1', null, 'Pratique à deux'), h('p', { class: 'lede' }, 'Des réflexes communs qui reviennent en match, et les bases de la combinaison passeuse et attaquante.'))),
       h('div', { class: 'card stack' }, h('label', { class: 'f' }, 'Avec qui pratiques-tu ?', champ), h('p', { class: 'src' }, 'Le prénom reste sur cet appareil.')),
-      h('div', { class: 'card stack' }, h('h3', null, 'Le montage'), A.ul(['Un gymnase, ou un endroit assez haut et dégagé.', 'Une corde ou un élastique entre deux supports solides, à 2,15 m (filet benjamin).', 'Une marque au sol à 3 mètres de la corde : le départ de ton élan.', 'Un cerceau ou un chandail par terre comme cible.']),
-        h('p', { class: 'note warn' }, 'Avant : échauffement, surtout chevilles, épaules et doigts. Peu de sauts, bien faits : on arrête quand la technique se dégrade ou si quelque chose fait mal.'),
-        h('a', { class: 'btn y', href: '#seance-ech' }, 'Faire l\'échauffement')),
-      h('div', { class: 'grid g2w' }, cartes),
-      h('p', { class: 'note' }, 'Être passeuse ne t\'empêche pas d\'attaquer quand tu es à l\'avant. Dis à ton entraîneur que tu travailles ton attaque : c\'est lui qui choisit les combinaisons en match.'),
-      A.srcLine(['vc-attaque', 'vc-manchette', 'vc-finesse']));
+      A.chips([['auto', 'Nos automatismes'], ['bases', 'Les bases'], ['forces', 'Nos forces']], onglet, v => { onglet = v; dessiner(); }),
+      corps);
   });
 
   /* ---------- Mes photos : gardées dans l'appareil (IndexedDB), jamais envoyées ---------- */

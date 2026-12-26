@@ -239,3 +239,22 @@ input[type=range]{flex:1;accent-color:var(--court);height:30px;min-width:0}
 .photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
 .photo span{display:block;padding:5px 6px;font:500 11.5px/1.25 var(--body);color:var(--muted)}
 img.grande{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:8px;background:#000}
+button.tile{width:100%;text-align:left;cursor:pointer}
+.tile.melange{border-color:var(--ball);border-width:2px}
+.signal{min-height:190px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px}
+.signal .sig-s{font:700 110px/1 var(--display)}
+.signal .sig-s:empty{display:none}
+.signal .sig-t{font:700 28px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.signal .sig-s:empty+.sig-t{font-size:54px}
+.signal.postes .sig-s:empty+.sig-t{font-size:24px}
+.signal .sig-d{color:var(--muted);font-size:18px}
+.signal.vert{background:#1b6e44;color:#fff;border-color:transparent}
+.signal.rouge{background:#a9231c;color:#fff;border-color:transparent}
+.signal.vert .sig-d,.signal.rouge .sig-d{color:#fff}
+.signal.flash{animation:sigflash .3s ease-out}
+@keyframes sigflash{from{transform:scale(1.05)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.signal.flash{animation:none}}
+.sig-g{display:grid;grid-template-columns:repeat(3,70px);gap:6px;border-top:5px solid var(--ink);padding-top:8px}
+.sig-g i{font:700 30px/1 var(--display);font-style:normal;padding:12px 0;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+.sig-g i.on{background:var(--ball);color:var(--ball-ink);border-color:transparent}
+.between .tag{white-space:nowrap;flex:none}
