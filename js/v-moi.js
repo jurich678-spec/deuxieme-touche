@@ -24,6 +24,7 @@
         tile('moi-evaluation', 'M\'évaluer', 'Une fois par mois : tes sept gestes et tes tests.', S.db.evals.length || ''),
         tile('moi-progres', 'Mes progrès', 'Tes forces, ce qu\'il faut travailler, tes gains.'),
         tile('moi-video', 'Analyse vidéo', 'Filme ton geste, mesure tes angles, compare.'),
+        tile('moi-photos', 'Mes photos', 'Range-les par geste et compare tes progrès.'),
         tile('moi-sante', 'Santé', 'Bilan du jour, sommeil, croissance.'),
         tile('moi-blessures', 'Blessures', 'Noter, savoir quoi faire, revenir par étapes.', bl || ''),
         tile('moi-nutrition', 'Nutrition', 'Quoi manger et boire, et quand. Plan de tournoi.'),
@@ -242,7 +243,7 @@
     const p = S.db.profil, name = h('input', { type: 'text', maxlength: 20, value: p.prenom }), dump = h('textarea', { readonly: true, style: 'font-size:12px' }), paste = h('textarea', { placeholder: 'Colle ici une sauvegarde' }), msg = h('p', { role: 'status' });
     name.addEventListener('change', () => { if (name.value.trim()) { p.prenom = name.value.trim(); S.save(); } });
     let arm = false; const del = h('button', { class: 'btn ghost sm', type: 'button' }, 'Tout effacer');
-    del.addEventListener('click', () => { if (!arm) { arm = true; del.textContent = 'Touche encore pour confirmer : tout sera effacé'; del.style.color = 'var(--ant)'; return; } S.reset(); A.Host.thumbs = {}; A.nav('bienvenue'); });
+    del.addEventListener('click', () => { if (!arm) { arm = true; del.textContent = 'Touche encore pour confirmer : tout sera effacé'; del.style.color = 'var(--ant)'; return; } S.reset(); if (global.DT_PHOTOS) global.DT_PHOTOS.wipe(); A.Host.thumbs = {}; A.nav('bienvenue'); });
     return h('div', { class: 'stack-l runner' }, page(null, 'à ta main', 'Réglages'),
       h('div', { class: 'card stack' }, h('h3', null, 'Moi'), h('label', { class: 'f' }, 'Prénom', name),
         h('div', { class: 'stack' }, h('p', { class: 'eyebrow' }, 'Main forte'), A.chips([['droite', 'Droite'], ['gauche', 'Gauche']], p.main, v => { p.main = v; S.save(); A.Host.thumbs = {}; })),

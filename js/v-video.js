@@ -45,7 +45,7 @@
       ['Tes mains sont au-dessus de ton front.', m => [m.mainsHaut > 0, m.mainsHaut > 0 ? 'mains plus hautes que ton visage' : 'mains plus basses que ton visage']],
       ['Tes coudes et tes genoux sont pliés, prêts à pousser ensemble.', m => [m['coude' + c(m)] <= 140 && m['genou' + c(m)] <= 168, 'coude à ' + deg(m['coude' + c(m)]) + ', genou à ' + deg(m['genou' + c(m)])]],
       ['Ton corps est droit, sous le ballon.', m => [m.tronc <= 20, 'tronc penché de ' + m.tronc + '°']]] },
-    { id: 'service', nom: 'Service', angle: 'de profil, du côté de ta main forte', moment: 'au moment de la frappe', src: 'vc-service', checks: [
+    { id: 'service', nom: 'Service par le haut', angle: 'de profil, du côté de ta main forte', moment: 'au moment de la frappe', src: 'vc-service', checks: [
       ['Ton coude de frappe est plus haut que ton épaule.', m => [m.coudeHaut, m.coudeHaut ? 'coude plus haut que l\'épaule' : 'coude plus bas que l\'épaule']],
       ['Ton bras de frappe est tendu au contact.', m => [m['coude' + m.fort] >= 150, 'coude à ' + deg(m['coude' + m.fort])]],
       ['Ton corps est droit.', m => [m.tronc <= 20, 'tronc penché de ' + m.tronc + '°']]] },
@@ -95,7 +95,7 @@
     const status = h('p', { class: 'muted', role: 'status' }), results = h('div', { class: 'stack' }), controls = h('div', { class: 'stack', hidden: true });
     const scrub = h('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Avancer dans la vidéo' }), playB = h('button', { class: 'play', type: 'button', 'aria-label': 'Lecture', html: A.ICON.play });
     const consigne = h('div', { class: 'card stack' });
-    const drawConsigne = () => { consigne.innerHTML = ''; consigne.appendChild(h('h3', null, 'Comment filmer : ' + mode.nom.toLowerCase())); consigne.appendChild(A.ul(['Fais-toi filmer ' + mode.angle + '.', 'Corps entier dans l\'image, de la tête aux pieds.', 'Téléphone immobile, à la hauteur de ta taille, à quatre ou cinq mètres.', 'Bonne lumière, vêtements ajustés, quelques secondes suffisent.', 'Arrête l\'image ' + mode.moment + '.'])); };
+    const drawConsigne = () => { consigne.innerHTML = ''; consigne.appendChild(h('h3', null, 'Comment filmer : ' + mode.nom.toLowerCase())); consigne.appendChild(A.ul(['Fais-toi filmer ' + mode.angle + '.', 'Corps entier dans l\'image, de la tête aux pieds.', 'Téléphone immobile, à la hauteur de ta taille, à quatre ou cinq mètres.', 'Bonne lumière, vêtements ajustés, quelques secondes suffisent.', 'Arrête l\'image ' + mode.moment + '.'].concat(mode.id === 'service' ? ['Ces repères sont pour le service par le haut : ils ne jugent pas un service par le bas.'] : []))); };
     const dims = () => isVideo ? [media.videoWidth || 1, media.videoHeight || 1] : [media.naturalWidth || 1, media.naturalHeight || 1];
     const fit = () => { if (!media) return; const r = media.getBoundingClientRect(), d = Math.min(2, global.devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); paint(); };
     const box = () => { const [w, hh] = dims(), cw = cv.width, ch = cv.height, s = Math.min(cw / w, ch / hh); return { x: (cw - w * s) / 2, y: (ch - hh * s) / 2, w: w * s, h: hh * s }; };
@@ -130,17 +130,18 @@
     const up = () => { if (!drag) return; drag = null; auto = false; paint(); analyse(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     const onResize = () => fit(); global.addEventListener('resize', onResize);
     A.onLeave(() => { global.removeEventListener('resize', onResize); if (url) URL.revokeObjectURL(url); });
-    file.addEventListener('change', () => {
-      const f = file.files && file.files[0]; if (!f) return; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); isVideo = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name);
+    const charger = (f, apres) => {
+      if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); isVideo = /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name || '');
       P = null; results.innerHTML = ''; wrap.innerHTML = ''; wrap.hidden = false; controls.hidden = false;
       if (isVideo) { media = h('video', { src: url, playsinline: true, muted: true, preload: 'auto' }); media.muted = true;
         media.addEventListener('loadeddata', () => { fit(); status.textContent = 'Avance jusqu\'au bon moment (' + mode.moment + '), puis touche Analyser cette image.'; });
         media.addEventListener('timeupdate', () => { if (media.duration) scrub.value = Math.round(media.currentTime / media.duration * 1000); });
         media.addEventListener('pause', () => { playB.innerHTML = A.ICON.play; }); media.addEventListener('play', () => { playB.innerHTML = A.ICON.pause; P = null; paint(); results.innerHTML = ''; });
         media.addEventListener('error', () => { status.textContent = 'Ce format de vidéo ne s\'ouvre pas ici. Essaie une vidéo en MP4, ou une photo.'; });
-      } else { media = h('img', { src: url, alt: 'Ta photo' }); media.addEventListener('load', () => { fit(); status.textContent = 'Touche Analyser cette image.'; }); }
+      } else { media = h('img', { src: url, alt: 'Ta photo' }); media.addEventListener('load', () => { fit(); status.textContent = 'Touche Analyser cette image.'; if (apres) apres(); }); }
       wrap.appendChild(media); wrap.appendChild(cv); A.$('.vtrans', controls).hidden = !isVideo;
-    });
+    };
+    file.addEventListener('change', () => { const f = file.files && file.files[0]; if (f) charger(f); });
     playB.addEventListener('click', () => { if (media && isVideo) { if (media.paused) media.play(); else media.pause(); } });
     scrub.addEventListener('input', () => { if (media && isVideo && media.duration) { media.pause(); media.currentTime = scrub.value / 1000 * media.duration; P = null; paint(); results.innerHTML = ''; } });
     const stepF = n => { if (media && isVideo) { media.pause(); media.currentTime = Math.max(0, Math.min(media.duration || 0, media.currentTime + n / 30)); P = null; paint(); results.innerHTML = ''; } };
@@ -148,6 +149,8 @@
       h('div', { class: 'row' }, h('button', { class: 'chip', type: 'button', onclick: () => stepF(-1) }, '‹ image'), h('button', { class: 'chip', type: 'button', onclick: () => stepF(1) }, 'image ›'),
         A.chips([[1, 'Vitesse réelle'], [0.5, '½'], [0.25, '¼']], 1, v => { if (media && isVideo) media.playbackRate = v; }))));
     controls.appendChild(h('div', { class: 'grid g2' }, h('button', { class: 'btn y', type: 'button', onclick: run }, 'Analyser cette image'), h('button', { class: 'btn ghost', type: 'button', onclick: () => manual('Mode manuel.') }, 'Placer les points moi-même')));
+    const venue = A.aAnalyser; A.aAnalyser = null;
+    if (venue) { const id = venue.cat === 'passe' ? 'touche' : venue.cat; mode = MODES.filter(m => m.id === id)[0] || mode; setTimeout(() => charger(venue.blob, run), 0); }
     drawConsigne();
     return h('div', { class: 'stack-l' }, A.back('#moi', 'Moi'),
       h('div', null, h('p', { class: 'hand' }, 'ton geste, image par image'), h('h1', null, 'Analyse vidéo'), h('p', { class: 'lede' }, 'Choisis un geste, ouvre une courte vidéo ou une photo, arrête-toi au bon moment. L\'appli pose un squelette sur ton corps et mesure tes angles.')),

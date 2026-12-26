@@ -138,7 +138,7 @@
 
   /* ---------- Navigation ---------- */
   const routes = {}, leave = [];
-  const TAB_OF = r => r === 'accueil' ? 'accueil' : /^(techniques|tech-|defi-)/.test(r) ? 'techniques' : /^jeu/.test(r) ? 'jeu' : /^seance/.test(r) ? 'seances' : /^moi/.test(r) ? 'moi' : '';
+  const TAB_OF = r => r === 'accueil' ? 'accueil' : /^(techniques|tech-|defi-)/.test(r) ? 'techniques' : /^(jeu|choix-)/.test(r) ? 'jeu' : /^seance/.test(r) ? 'seances' : /^moi/.test(r) ? 'moi' : '';
   function route(name, fn) { routes[name] = fn; }
   function onLeave(fn) { leave.push(fn); }
   function go() {

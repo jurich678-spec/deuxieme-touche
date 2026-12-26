@@ -3,7 +3,7 @@
   'use strict';
   const A = global.DTA, S = global.DT_STORE, C = global.DT_CONTENT, h = A.h;
   const NS = 'http://www.w3.org/2000/svg';
-  const PAGES = [['jeu-regles', 'Règles'], ['jeu-ligue', 'Ta ligue'], ['jeu-rotation', 'Rotation'], ['jeu-tactiques', 'Tactiques'], ['jeu-quiz', 'Quiz']];
+  const PAGES = [['jeu-choix', 'Le bon choix'], ['jeu-deux', 'À deux'], ['jeu-regles', 'Règles'], ['jeu-ligue', 'Ta ligue'], ['jeu-rotation', 'Rotation'], ['jeu-tactiques', 'Tactiques'], ['jeu-quiz', 'Quiz']];
   const sub = cur => h('nav', { class: 'subnav', 'aria-label': 'Le jeu' }, PAGES.map(p => h('a', { class: 'chip', href: '#' + p[0], 'aria-pressed': String(p[0] === cur), style: 'text-decoration:none;color:inherit' + (p[0] === cur ? ';color:var(--paper)' : '') }, p[1])));
   const head = (cur, hand, titre, lede) => h('div', { class: 'stack' }, sub(cur), h('div', null, h('p', { class: 'hand' }, hand), h('h1', null, titre), lede ? h('p', { class: 'lede' }, lede) : null));
   const bloc = r => h('div', { class: 'card stack' }, h('h3', null, r.titre), A.ul(r.points), r.plus ? h('p', { class: 'note' }, r.plus) : null, A.srcLine(r.src));
@@ -32,6 +32,8 @@
   A.route('jeu', function () { return h('div', { class: 'stack-l' },
     h('div', null, h('p', { class: 'hand' }, 'comprendre pour mieux jouer'), h('h1', null, 'Le jeu')),
     h('div', { class: 'grid g2w' },
+      h('a', { class: 'tile', href: '#jeu-choix' }, h('span', { class: 'tag y' }, 'Jouer'), h('h3', { style: 'margin-top:8px' }, 'Le bon choix'), h('p', null, 'Quoi faire, à quel moment, et où envoyer le ballon.')),
+      h('a', { class: 'tile', href: '#jeu-deux' }, h('h3', null, 'Pratique à deux'), h('p', null, 'Elle passe, tu smashes. Et l\'inverse.')),
       h('a', { class: 'tile', href: '#jeu-regles' }, h('span', { class: 'n' }, C.REGLES.length), h('h3', null, 'Règles'), h('p', null, 'Points, touches, filet, service, joueuses arrière.')),
       h('a', { class: 'tile', href: '#jeu-ligue' }, h('h3', null, 'Ta ligue'), h('p', null, 'Ce qui change en benjamin au RSEQ.')),
       h('a', { class: 'tile', href: '#jeu-rotation' }, h('h3', null, 'Rotation'), h('p', null, 'Fais tourner l\'équipe et vois ce que tu as le droit de faire à chaque poste.')),
